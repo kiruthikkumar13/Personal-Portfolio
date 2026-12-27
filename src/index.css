@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Light Mode Tokens */
+    --bg-primary: #F4F6FA;
+    --bg-sidebar: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #EDF1F7;
+    --bg-hover: #E7ECF4;
+    --border-subtle: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --text-primary: #0B1220;
+    --text-secondary: #475569;
+    --text-tertiary: #64748B;
+    --accent-blue: #2563EB;
+    --accent-purple: #6D28D9;
+    --accent-green: #047857;
+    --accent-green-soft: rgba(4, 120, 87, 0.09);
+    --accent-blue-soft: rgba(37, 99, 235, 0.09);
+    --accent-purple-soft: rgba(109, 40, 217, 0.08);
+  }
+
+  .dark {
+    /* Dark Mode Tokens (Primary SK Aesthetic) */
+    --bg-primary: #080B12;
+    --bg-sidebar: #0C111B;
+    --bg-card: #111827;
+    --bg-elevated: #161F31;
+    --bg-hover: #1A2438;
+    --border-subtle: rgba(245, 247, 250, 0.075);
+    --border-strong: rgba(245, 247, 250, 0.15);
+    --text-primary: #F5F7FA;
+    --text-secondary: #A1AAB8;
+    --text-tertiary: #737E91;
+    --accent-blue: #6C9EFF;
+    --accent-purple: #9B8CFF;
+    --accent-green: #57D6A1;
+    --accent-green-soft: rgba(87, 214, 161, 0.1);
+    --accent-blue-soft: rgba(108, 158, 255, 0.11);
+    --accent-purple-soft: rgba(155, 140, 255, 0.11);
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle dashboard atmosphere on welcome card */
+.sk-welcome-gradient {
+  background-image:
+    radial-gradient(ellipse 65% 80% at 100% 0%, rgba(108, 158, 255, 0.11), transparent 58%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(155, 140, 255, 0.06), transparent 60%);
+}
+
+html:not(.dark) .sk-welcome-gradient {
+  background-image:
+    radial-gradient(ellipse 65% 80% at 100% 0%, rgba(37, 99, 235, 0.07), transparent 58%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(109, 40, 217, 0.04), transparent 60%);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
