@@ -2,7 +2,7 @@ import { CareerInterestsData, CompetitiveProgrammingData } from '../types/portfo
 
 export const COMPETITIVE_PROGRAMMING_DATA: CompetitiveProgrammingData = {
   platform: 'CodeChef',
-  problemsSolvedLabel: '300+',
+  problemsSolvedLabel: '350+',
   problemsSolvedNote: 'Problems solved (latest reported milestone)',
   latestContest: 'CodeChef Starter 269',
   contestRank: 'Rank 85',
@@ -18,7 +18,7 @@ export const COMPETITIVE_PROGRAMMING_DATA: CompetitiveProgrammingData = {
   milestones: [
     {
       id: 'cp-milestone-1',
-      title: '300+ Problems Solved on CodeChef',
+      title: '350+ Problems Solved on CodeChef',
       detail: 'Latest reported milestone built through disciplined daily practice and rated contests.',
       label: 'Milestone'
     },

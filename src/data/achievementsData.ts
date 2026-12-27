@@ -24,13 +24,13 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     title: 'CodeChef Starter 269',
     subtitle: 'Rank 85 among 15,483 participants',
     role: 'Competitive Programmer',
-    context: 'Reported contest result · 300+ total problems solved (latest reported milestone)',
+    context: 'Reported contest result · 350+ total problems solved (latest reported milestone)',
     timelineLabel: 'Competitive Programming',
     category: 'Competitive Programming',
     description:
       'Consistent algorithmic problem-solving practice on CodeChef across C++ and Python, focused on data structures and computational reasoning.',
     highlights: [
-      '300+ problems solved (latest reported milestone)',
+      '350+ problems solved (latest reported milestone)',
       'Starter 269 – Rank 85 among 15,483 participants'
     ]
   },
