@@ -27,8 +27,8 @@ import { usePortfolioData } from '../hooks/PortfolioContext';
 import { useTheme } from '../hooks/useTheme';
 
 const NAV_ITEMS = [
-  { to: '/overview', label: 'Overview', icon: LayoutDashboard },
   { to: '/about', label: 'About Me', icon: User },
+  { to: '/overview', label: 'Overview', icon: LayoutDashboard },
   { to: '/experience', label: 'Experience & Leadership', icon: Briefcase },
   { to: '/achievements', label: 'Achievements', icon: Trophy },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
@@ -81,7 +81,7 @@ export function DashboardLayout() {
       {/* Brand Lockup */}
       <div className="px-5 h-16 flex items-center justify-between border-b border-[var(--border-subtle)] shrink-0">
         <Link
-          to="/overview"
+          to="/about"
           onClick={() => setDrawerOpen(false)}
           className="flex items-center gap-3 min-w-0 group"
         >
@@ -240,13 +240,13 @@ export function DashboardLayout() {
               <Menu className="w-5 h-5" />
             </button>
 
-            <Link to="/overview" className="lg:hidden shrink-0" aria-label="SK Home">
+            <Link to="/about" className="lg:hidden shrink-0" aria-label="SK Home">
               <SkLogo size={30} variant="badge" />
             </Link>
 
             <div className="flex items-center gap-2 text-[13.5px] min-w-0">
               <Link
-                to="/overview"
+                to="/about"
                 className="hidden sm:inline text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap"
               >
                 SK
@@ -308,7 +308,7 @@ export function DashboardLayout() {
         className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-sidebar)]/95 backdrop-blur-md grid grid-cols-5 h-16 px-1"
       >
         {[
-          { to: '/overview', label: 'Overview', icon: LayoutDashboard },
+          { to: '/about', label: 'About', icon: User },
           { to: '/projects', label: 'Projects', icon: FolderKanban },
           { to: '/experience', label: 'Roles', icon: Award },
           { to: '/contact', label: 'Contact', icon: Mail }

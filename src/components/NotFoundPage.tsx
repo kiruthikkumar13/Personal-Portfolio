@@ -11,14 +11,14 @@ export function NotFoundPage() {
         Page not found
       </h1>
       <p className="text-[14.5px] leading-[1.65] text-[var(--text-secondary)] max-w-[42ch]">
-        The page you requested could not be found in the SK portfolio. Return to the Overview dashboard to continue exploring.
+        The page you requested could not be found in the SK portfolio. Return to About Me to continue exploring.
       </p>
       <Link
-        to="/overview"
+        to="/about"
         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--text-primary)] text-[var(--bg-primary)] text-[13.5px] font-semibold hover:opacity-90 transition-opacity"
       >
         <ArrowLeft className="w-4 h-4" />
-        Back to Overview
+        Back to About Me
       </Link>
     </div>
   );
