@@ -19,7 +19,6 @@ import {
 import { StoredMediaRecord, getAllMedia, saveMediaFile, deleteMedia } from '../utils/mediaStore';
 
 interface StoredOverrides {
-  codechefUrl?: string;
   experienceDates?: Record<string, string>;
   addedProjects?: ProjectItem[];
   addedAchievements?: AchievementItem[];
@@ -50,7 +49,6 @@ interface PortfolioContextValue {
   mediaMap: Record<string, StoredMediaRecord>;
   uploadMedia: (key: string, file: File) => Promise<void>;
   removeMedia: (key: string) => Promise<void>;
-  updateCodechefUrl: (url: string) => void;
   updateExperienceDate: (id: string, dateRange: string) => void;
   addProject: (project: ProjectItem) => void;
   addAchievement: (achievement: AchievementItem) => void;
@@ -104,13 +102,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const updateCodechefUrl = useCallback(
-    (url: string) => {
-      persistOverrides((prev) => ({ ...prev, codechefUrl: url.trim() }));
-    },
-    [persistOverrides]
-  );
-
   const updateExperienceDate = useCallback(
     (id: string, dateRange: string) => {
       persistOverrides((prev) => ({
@@ -154,13 +145,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     [persistOverrides]
   );
 
-  const profile: ProfileData = {
-    ...PROFILE_DATA,
-    socials: {
-      ...PROFILE_DATA.socials,
-      codechef: overrides.codechefUrl ?? PROFILE_DATA.socials.codechef
-    }
-  };
+  const profile: ProfileData = PROFILE_DATA;
 
   const experiences: ExperienceItem[] = EXPERIENCE_DATA.map((exp) => ({
     ...exp,
@@ -196,7 +181,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         mediaMap,
         uploadMedia,
         removeMedia,
-        updateCodechefUrl,
         updateExperienceDate,
         addProject,
         addAchievement,

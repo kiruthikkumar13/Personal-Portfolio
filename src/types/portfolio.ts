@@ -3,7 +3,6 @@ export interface SocialLinks {
   github: string;
   linkedin: string;
   codolio: string;
-  codechef: string;
 }
 
 export interface ProfileData {

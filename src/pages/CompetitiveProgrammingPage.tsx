@@ -1,16 +1,8 @@
-import { ArrowUpRight, Check, Code2, Pencil } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { usePortfolioData } from '../hooks/PortfolioContext';
 
 export function CompetitiveProgrammingPage() {
-  const { competitive, profile, updateCodechefUrl } = usePortfolioData();
-  const [editingUrl, setEditingUrl] = useState(false);
-  const [urlDraft, setUrlDraft] = useState(profile.socials.codechef);
-
-  const handleSave = () => {
-    updateCodechefUrl(urlDraft);
-    setEditingUrl(false);
-  };
+  const { competitive, profile } = usePortfolioData();
 
   return (
     <div className="space-y-8">
@@ -53,89 +45,29 @@ export function CompetitiveProgrammingPage() {
         </div>
       </div>
 
-      {/* Profile Links & Focus */}
+      {/* Profile Link & Focus */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <section className="lg:col-span-6 p-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] space-y-4">
           <h2 className="font-display text-[17px] font-semibold text-[var(--text-primary)]">
-            Profiles
+            Profile
           </h2>
 
-          <div className="space-y-3">
-            {/* Editable CodeChef Profile */}
-            <div className="p-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[14px] font-semibold text-[var(--text-primary)] flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-[var(--accent-green)]" />
-                  CodeChef Profile
-                </span>
-                {!editingUrl && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setUrlDraft(profile.socials.codechef);
-                      setEditingUrl(true);
-                    }}
-                    className="inline-flex items-center gap-1 text-[12px] text-[var(--text-tertiary)] hover:text-[var(--accent-blue)] cursor-pointer"
-                  >
-                    <Pencil className="w-3 h-3" />
-                    {profile.socials.codechef ? 'Edit URL' : 'Add URL'}
-                  </button>
-                )}
-              </div>
-
-              {editingUrl ? (
-                <div className="flex items-center gap-2">
-                  <input
-                    type="url"
-                    value={urlDraft}
-                    onChange={(e) => setUrlDraft(e.target.value)}
-                    placeholder="https://www.codechef.com/users/your-handle"
-                    className="flex-1 min-w-0 px-3 py-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] text-[13px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleSave}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-[var(--accent-blue)] text-white text-[12.5px] font-medium cursor-pointer shrink-0"
-                  >
-                    <Check className="w-3.5 h-3.5" />
-                    Save
-                  </button>
-                </div>
-              ) : profile.socials.codechef ? (
-                <a
-                  href={profile.socials.codechef}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[13.5px] text-[var(--accent-blue)] hover:opacity-80 break-all"
-                >
-                  {profile.socials.codechef}
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                </a>
-              ) : (
-                <p className="text-[12.5px] text-[var(--text-tertiary)]">
-                  No CodeChef URL added yet. Click &quot;Add URL&quot; to attach your profile link locally.
-                </p>
-              )}
+          <a
+            href={profile.socials.codolio}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-between gap-2"
+          >
+            <div>
+              <p className="text-[14px] font-semibold text-[var(--text-primary)]">
+                Codolio Profile
+              </p>
+              <p className="text-[12.5px] text-[var(--text-tertiary)]">
+                codolio.com/profile/KiruthikkumarS13
+              </p>
             </div>
-
-            {/* Codolio Link */}
-            <a
-              href={profile.socials.codolio}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-between gap-2"
-            >
-              <div>
-                <p className="text-[14px] font-semibold text-[var(--text-primary)]">
-                  Codolio Profile
-                </p>
-                <p className="text-[12.5px] text-[var(--text-tertiary)]">
-                  codolio.com/profile/KiruthikkumarS13
-                </p>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-[var(--text-tertiary)] shrink-0" />
-            </a>
-          </div>
+            <ArrowUpRight className="w-4 h-4 text-[var(--text-tertiary)] shrink-0" />
+          </a>
         </section>
 
         <section className="lg:col-span-6 p-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] space-y-5">

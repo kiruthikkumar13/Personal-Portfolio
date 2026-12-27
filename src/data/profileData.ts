@@ -71,7 +71,6 @@ export const PROFILE_DATA: ProfileData = {
     email: 'kiruthikkumarsrinivasan@gmail.com',
     github: 'https://github.com/kiruthikkumar13',
     linkedin: 'https://linkedin.com/in/kiruthikkumar-s',
-    codolio: 'https://codolio.com/profile/KiruthikkumarS13',
-    codechef: ''
+    codolio: 'https://codolio.com/profile/KiruthikkumarS13'
   }
 };
