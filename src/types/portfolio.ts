@@ -49,7 +49,6 @@ export interface ExperienceItem {
   location?: string;
   featuredOnOverview?: boolean;
   recent?: boolean;
-  logoMediaKey?: string;
 }
 
 export interface AchievementItem {
@@ -95,7 +94,6 @@ export interface ProjectItem {
   competitionNote?: string;
   relatedAchievement?: string;
   coverImage?: string;
-  coverMediaKey?: string;
   featured?: boolean;
 }
 
@@ -113,7 +111,6 @@ export interface CertificationItem {
   issueDate: string;
   credentialId: string;
   verificationUrl: string;
-  mediaKey?: string;
 }
 
 export interface CompetitiveProgrammingData {

@@ -1,38 +1,17 @@
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  Github,
-  Upload
-} from 'lucide-react';
-import { ChangeEvent, useRef } from 'react';
+import { ArrowLeft, CheckCircle2, Clock, ExternalLink, Github } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { usePortfolioData } from '../hooks/PortfolioContext';
 import { NotFoundPage } from '../components/NotFoundPage';
+import { usePortfolioData } from '../hooks/PortfolioContext';
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { projects, mediaMap, uploadMedia } = usePortfolioData();
-  const fileRef = useRef<HTMLInputElement>(null);
+  const { projects } = usePortfolioData();
 
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
     return <NotFoundPage />;
   }
-
-  const screenshotKey = project.coverMediaKey || `proj-cover-${project.id}`;
-  const uploadedScreenshot = mediaMap[screenshotKey]?.dataUrl;
-  const heroVisual = uploadedScreenshot || project.coverImage;
-
-  const handleUpload = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file && file.type.startsWith('image/')) {
-      void uploadMedia(screenshotKey, file);
-    }
-    e.target.value = '';
-  };
 
   return (
     <div className="space-y-8">
@@ -79,31 +58,14 @@ export function ProjectDetailPage() {
               Open Live Demo
             </a>
           )}
-
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            onChange={handleUpload}
-            className="hidden"
-            aria-label="Upload project visual or screenshot"
-          />
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--accent-blue)] transition-colors cursor-pointer"
-          >
-            <Upload className="w-4 h-4" />
-            {uploadedScreenshot ? 'Replace Screenshot' : 'Add Screenshot'}
-          </button>
         </div>
       </header>
 
-      {/* Primary Visual (only rendered when an actual visual or uploaded screenshot exists) */}
-      {heroVisual && (
+      {/* Primary Visual */}
+      {project.coverImage && (
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden aspect-[16/8]">
           <img
-            src={heroVisual}
+            src={project.coverImage}
             alt={`${project.title} showcase visual`}
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
@@ -162,7 +124,7 @@ export function ProjectDetailPage() {
         </section>
       </div>
 
-      {/* Modules Table (e.g., AgriShield AI 6 modules) */}
+      {/* Modules Table */}
       {project.modules && project.modules.length > 0 && (
         <section className="p-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] space-y-4">
           <h2 className="font-display text-[18px] font-semibold text-[var(--text-primary)]">

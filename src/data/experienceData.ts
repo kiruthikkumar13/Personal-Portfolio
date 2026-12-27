@@ -10,8 +10,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     dateRange: '',
     featuredOnOverview: true,
     description:
-      "Selected as a Google Gemini Student Ambassador, representing student engagement with Google's Gemini ecosystem and promoting awareness and exploration of generative AI technologies.",
-    logoMediaKey: 'logo-google'
+      "Selected as a Google Gemini Student Ambassador, representing student engagement with Google's Gemini ecosystem and promoting awareness and exploration of generative AI technologies."
   },
   {
     id: 'exp-campus-crew',
@@ -23,8 +22,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     featuredOnOverview: true,
     recent: true,
     description:
-      'Selected as a Campus Crew Ambassador, contributing to student engagement, campus communities, event participation and opportunities connecting students with technology and career development.',
-    logoMediaKey: 'logo-campus-crew'
+      'Selected as a Campus Crew Ambassador, contributing to student engagement, campus communities, event participation and opportunities connecting students with technology and career development.'
   },
   {
     id: 'exp-nvidia-6g',
@@ -35,8 +33,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     dateRange: '',
     featuredOnOverview: true,
     description:
-      'Selected for the NVIDIA 6G Developer Program, an opportunity to explore emerging technologies and the intersection of AI and next-generation wireless communications.',
-    logoMediaKey: 'logo-nvidia'
+      'Selected for the NVIDIA 6G Developer Program, an opportunity to explore emerging technologies and the intersection of AI and next-generation wireless communications.'
   },
   {
     id: 'exp-geekbase',
@@ -46,8 +43,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     status: 'Ambassador',
     dateRange: '',
     description:
-      'Representing Geekbase within the student community and supporting awareness, engagement and student participation in technology-related opportunities.',
-    logoMediaKey: 'logo-geekbase'
+      'Representing Geekbase within the student community and supporting awareness, engagement and student participation in technology-related opportunities.'
   },
   {
     id: 'exp-microsoft-member',
@@ -57,8 +53,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     status: 'Member Contributor',
     dateRange: '',
     description:
-      'Registered as a Member Contributor in the Microsoft Student Ambassadors community.',
-    logoMediaKey: 'logo-microsoft'
+      'Registered as a Member Contributor in the Microsoft Student Ambassadors community.'
   },
   {
     id: 'exp-career-x',
@@ -69,7 +64,6 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     dateRange: '',
     location: 'KKIT, Coimbatore',
     description:
-      'Participating in student community and campus engagement activities.',
-    logoMediaKey: 'logo-career-x'
+      'Participating in student community and campus engagement activities.'
   }
 ];

@@ -80,7 +80,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     githubUrl: 'https://github.com/kiruthikkumar13/AgriShield-AI-8.7',
     relatedAchievement: 'Evolved from the GreenShield AI foundation built for Viksitthon Tech4Bharat.',
     coverImage: '/src/assets/images/project_agrishield_1798352913771.jpg',
-    coverMediaKey: 'proj-cover-agrishield',
     featured: true
   },
   {
@@ -125,7 +124,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     liveDemoUrl: 'https://oru-kural-app-2.onrender.com',
     competitionNote: 'Scaler × Wispr India Runs on Voice Challenge – Round 2',
     coverImage: '/src/assets/images/project_orukural_1798352917538.jpg',
-    coverMediaKey: 'proj-cover-orukural',
     featured: true
   },
   {
@@ -159,7 +157,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     relatedAchievement: 'Viksitthon Tech4Bharat — 4th Place / Honorable Mention (Team Leader, GREEN CODERS)',
     githubUrl: 'https://github.com/kiruthikkumar13/AgriShield-AI-8.7',
     coverImage: '/src/assets/images/project_greenshield_1798352915816.jpg',
-    coverMediaKey: 'proj-cover-greenshield',
     featured: true
   }
 ];

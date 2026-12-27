@@ -7,8 +7,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     issuer: 'Cisco',
     issueDate: '',
     credentialId: '',
-    verificationUrl: '',
-    mediaKey: 'cert-cisco-py1'
+    verificationUrl: ''
   },
   {
     id: 'cert-cisco-py2',
@@ -16,8 +15,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     issuer: 'Cisco',
     issueDate: '',
     credentialId: '',
-    verificationUrl: '',
-    mediaKey: 'cert-cisco-py2'
+    verificationUrl: ''
   },
   {
     id: 'cert-cisco-cpp1',
@@ -25,8 +23,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     issuer: 'Cisco',
     issueDate: '',
     credentialId: '',
-    verificationUrl: '',
-    mediaKey: 'cert-cisco-cpp1'
+    verificationUrl: ''
   },
   {
     id: 'cert-google-genai',
@@ -34,8 +31,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     issuer: 'Google',
     issueDate: '',
     credentialId: '',
-    verificationUrl: '',
-    mediaKey: 'cert-google-genai'
+    verificationUrl: ''
   },
   {
     id: 'cert-google-llm',
@@ -43,8 +39,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     issuer: 'Google',
     issueDate: '',
     credentialId: '',
-    verificationUrl: '',
-    mediaKey: 'cert-google-llm'
+    verificationUrl: ''
   },
   {
     id: 'cert-google-gemini-k12',
@@ -52,8 +47,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     issuer: 'Google',
     issueDate: '',
     credentialId: '',
-    verificationUrl: '',
-    mediaKey: 'cert-google-gemini-k12'
+    verificationUrl: ''
   },
   {
     id: 'cert-infosys-ds',
@@ -61,7 +55,22 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     issuer: 'Infosys Springboard',
     issueDate: '',
     credentialId: '',
-    verificationUrl: '',
-    mediaKey: 'cert-infosys-ds'
+    verificationUrl: ''
+  },
+  {
+    id: 'cert-anthropic-claude-101',
+    name: 'Claude 101',
+    issuer: 'Anthropic',
+    issueDate: '',
+    credentialId: '',
+    verificationUrl: ''
+  },
+  {
+    id: 'cert-anthropic-claude-code-101',
+    name: 'Claude Code 101',
+    issuer: 'Anthropic',
+    issueDate: '',
+    credentialId: '',
+    verificationUrl: ''
   }
 ];

@@ -1,7 +1,6 @@
-import { Award, Plus, Search, X } from 'lucide-react';
-import { FormEvent, useState } from 'react';
+import { Award, Search } from 'lucide-react';
+import { useState } from 'react';
 import { usePortfolioData } from '../hooks/PortfolioContext';
-import { AchievementItem } from '../types/portfolio';
 
 const CATEGORIES = [
   'All',
@@ -12,17 +11,9 @@ const CATEGORIES = [
 ] as const;
 
 export function AchievementsPage() {
-  const { achievements, addAchievement } = usePortfolioData();
+  const { achievements } = usePortfolioData();
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>('All');
   const [query, setQuery] = useState('');
-  const [adding, setAdding] = useState(false);
-
-  const [title, setTitle] = useState('');
-  const [subtitle, setSubtitle] = useState('');
-  const [category, setCategory] = useState<AchievementItem['category']>('Hackathon');
-  const [context, setContext] = useState('');
-  const [timelineLabel, setTimelineLabel] = useState('');
-  const [description, setDescription] = useState('');
 
   const filtered = achievements.filter((item) => {
     const matchesCat = filter === 'All' || item.category === filter;
@@ -36,49 +27,18 @@ export function AchievementsPage() {
     return matchesCat && matchesQuery;
   });
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!title.trim() || !subtitle.trim()) return;
-    addAchievement({
-      id: `ach-local-${Date.now()}`,
-      title: title.trim(),
-      subtitle: subtitle.trim(),
-      category,
-      context: context.trim() || category,
-      timelineLabel: timelineLabel.trim() || new Date().getFullYear().toString(),
-      description: description.trim() || subtitle.trim()
-    });
-    setTitle('');
-    setSubtitle('');
-    setContext('');
-    setTimelineLabel('');
-    setDescription('');
-    setAdding(false);
-  };
-
   return (
     <div className="space-y-8">
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-        <div className="space-y-2.5 max-w-[62ch]">
-          <p className="text-[13px] font-semibold text-[var(--accent-purple)]">
-            Achievements
-          </p>
-          <h1 className="font-display text-[clamp(1.9rem,3.4vw,2.65rem)] font-bold tracking-[-0.03em] leading-[1.12] text-[var(--text-primary)]">
-            Competition results, hackathons &amp; milestones.
-          </h1>
-          <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
-            Chronological record of verified contest finishes, hackathon organizing roles and technical milestones.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setAdding(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[var(--text-primary)] text-[var(--bg-primary)] text-[13px] font-semibold hover:opacity-90 transition-opacity self-start md:self-auto whitespace-nowrap cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          Add Achievement
-        </button>
+      <header className="space-y-2.5 max-w-[62ch]">
+        <p className="text-[13px] font-semibold text-[var(--accent-purple)]">
+          Achievements
+        </p>
+        <h1 className="font-display text-[clamp(1.9rem,3.4vw,2.65rem)] font-bold tracking-[-0.03em] leading-[1.12] text-[var(--text-primary)]">
+          Competition results, hackathons &amp; milestones.
+        </h1>
+        <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
+          Chronological record of verified contest finishes, hackathon organizing roles and technical milestones.
+        </p>
       </header>
 
       {/* Search & Category Filter */}
@@ -112,96 +72,6 @@ export function AchievementsPage() {
           ))}
         </div>
       </div>
-
-      {/* Add Achievement Inline Form */}
-      {adding && (
-        <form
-          onSubmit={handleSubmit}
-          className="p-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] space-y-4"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-[17px] font-semibold text-[var(--text-primary)]">
-              Add New Achievement (Local)
-            </h2>
-            <button
-              type="button"
-              onClick={() => setAdding(false)}
-              aria-label="Cancel"
-              className="text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input
-              required
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Event or platform name"
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-            <input
-              required
-              type="text"
-              value={subtitle}
-              onChange={(e) => setSubtitle(e.target.value)}
-              placeholder="Result / Role (e.g., Finalist, Organizer)"
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value as AchievementItem['category'])}
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            >
-              <option value="Hackathon">Hackathon</option>
-              <option value="Leadership">Leadership</option>
-              <option value="Competition">Competition</option>
-              <option value="Competitive Programming">Competitive Programming</option>
-            </select>
-            <input
-              type="text"
-              value={timelineLabel}
-              onChange={(e) => setTimelineLabel(e.target.value)}
-              placeholder="Year / label (e.g., 2027 · Hackathon)"
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-          </div>
-
-          <input
-            type="text"
-            value={context}
-            onChange={(e) => setContext(e.target.value)}
-            placeholder="Context (e.g., team size, participants, project name)"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-          />
-
-          <textarea
-            rows={3}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Short accurate description..."
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-          />
-
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setAdding(false)}
-              className="px-4 py-2 rounded-lg text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-[var(--accent-blue)] text-white text-[13px] font-semibold cursor-pointer"
-            >
-              Save Achievement
-            </button>
-          </div>
-        </form>
-      )}
 
       {/* Timeline List */}
       {filtered.length === 0 ? (

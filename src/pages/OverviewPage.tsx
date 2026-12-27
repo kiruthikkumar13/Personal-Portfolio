@@ -22,8 +22,7 @@ export function OverviewPage() {
     experiences,
     achievements,
     certifications,
-    competitive,
-    mediaMap
+    competitive
   } = usePortfolioData();
 
   const featuredProjects = projects.slice(0, 3);
@@ -57,7 +56,7 @@ export function OverviewPage() {
     {
       label: 'Certifications',
       value: String(certifications.length),
-      detail: 'Cisco, Google & Infosys Springboard',
+      detail: 'Cisco, Google, Anthropic & Infosys Springboard',
       to: '/certifications',
       icon: BadgeCheck,
       accent: 'text-[var(--accent-blue)]'
@@ -184,10 +183,7 @@ export function OverviewPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {featuredProjects.map((project) => {
-            const customCover = project.coverMediaKey
-              ? mediaMap[project.coverMediaKey]?.dataUrl
-              : undefined;
-            const imgSrc = customCover || project.coverImage;
+            const imgSrc = project.coverImage;
 
             return (
               <Link

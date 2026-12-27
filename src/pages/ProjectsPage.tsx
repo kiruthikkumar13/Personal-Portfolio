@@ -1,24 +1,14 @@
-import { ArrowUpRight, ExternalLink, Github, Plus, Search, X } from 'lucide-react';
-import { FormEvent, useState } from 'react';
+import { ArrowUpRight, ExternalLink, Github, Search } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePortfolioData } from '../hooks/PortfolioContext';
-import { ProjectItem } from '../types/portfolio';
 
 const GROUPS = ['All', 'AI/ML', 'Voice AI', 'AgriTech', 'Software'] as const;
 
 export function ProjectsPage() {
-  const { projects, mediaMap, addProject } = usePortfolioData();
+  const { projects } = usePortfolioData();
   const [filter, setFilter] = useState<(typeof GROUPS)[number]>('All');
   const [query, setQuery] = useState('');
-  const [adding, setAdding] = useState(false);
-
-  const [title, setTitle] = useState('');
-  const [tagline, setTagline] = useState('');
-  const [group, setGroup] = useState<ProjectItem['filterGroup']>('Software');
-  const [description, setDescription] = useState('');
-  const [stack, setStack] = useState('');
-  const [githubUrl, setGithubUrl] = useState('');
-  const [liveDemoUrl, setLiveDemoUrl] = useState('');
 
   const availableGroups = GROUPS.filter(
     (g) => g === 'All' || projects.some((p) => p.filterGroup === g)
@@ -35,70 +25,16 @@ export function ProjectsPage() {
     return matchesGroup && matchesQuery;
   });
 
-  const handleAdd = (e: FormEvent) => {
-    e.preventDefault();
-    if (!title.trim() || !description.trim()) return;
-    const slug =
-      title
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || `project-${Date.now()}`;
-
-    addProject({
-      id: `proj-local-${Date.now()}`,
-      slug,
-      title: title.trim(),
-      category: group,
-      filterGroup: group,
-      tagline: tagline.trim() || title.trim(),
-      shortDescription: description.trim(),
-      overview: description.trim(),
-      problemStatement: 'Documented as this project continues development.',
-      solution: description.trim(),
-      architectureSummary: 'Modular architecture tailored to the selected stack.',
-      contribution: 'Project author and developer.',
-      developmentStatus: 'In Development',
-      techStack: stack
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean),
-      implementedFeatures: ['Initial project setup and documentation'],
-      plannedFeatures: ['Additional capabilities under development'],
-      githubUrl: githubUrl.trim() || undefined,
-      liveDemoUrl: liveDemoUrl.trim() || undefined
-    });
-
-    setTitle('');
-    setTagline('');
-    setDescription('');
-    setStack('');
-    setGithubUrl('');
-    setLiveDemoUrl('');
-    setAdding(false);
-  };
-
   return (
     <div className="space-y-8">
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-        <div className="space-y-2.5 max-w-[64ch]">
-          <p className="text-[13px] font-semibold text-[var(--accent-blue)]">Projects</p>
-          <h1 className="font-display text-[clamp(1.9rem,3.4vw,2.65rem)] font-bold tracking-[-0.03em] leading-[1.12] text-[var(--text-primary)]">
-            Technical systems &amp; applied AI projects.
-          </h1>
-          <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
-            Every project links to a dedicated detail page separating implemented functionality from planned roadmap items.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setAdding(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[var(--text-primary)] text-[var(--bg-primary)] text-[13px] font-semibold hover:opacity-90 transition-opacity self-start md:self-auto whitespace-nowrap cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          Add Project
-        </button>
+      <header className="space-y-2.5 max-w-[64ch]">
+        <p className="text-[13px] font-semibold text-[var(--accent-blue)]">Projects</p>
+        <h1 className="font-display text-[clamp(1.9rem,3.4vw,2.65rem)] font-bold tracking-[-0.03em] leading-[1.12] text-[var(--text-primary)]">
+          Technical systems &amp; applied AI projects.
+        </h1>
+        <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
+          Every project links to a dedicated detail page separating implemented functionality from planned roadmap items.
+        </p>
       </header>
 
       {/* Search & Filter */}
@@ -133,102 +69,6 @@ export function ProjectsPage() {
         </div>
       </div>
 
-      {/* Add Project Form */}
-      {adding && (
-        <form
-          onSubmit={handleAdd}
-          className="p-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] space-y-4"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-[17px] font-semibold text-[var(--text-primary)]">
-              Add New Project (Local)
-            </h2>
-            <button
-              type="button"
-              onClick={() => setAdding(false)}
-              aria-label="Cancel"
-              className="text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input
-              required
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Project title"
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-            <select
-              value={group}
-              onChange={(e) => setGroup(e.target.value as ProjectItem['filterGroup'])}
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            >
-              <option value="AI/ML">AI/ML</option>
-              <option value="Voice AI">Voice AI</option>
-              <option value="AgriTech">AgriTech</option>
-              <option value="Software">Software</option>
-            </select>
-            <input
-              type="text"
-              value={tagline}
-              onChange={(e) => setTagline(e.target.value)}
-              placeholder="One-line tagline"
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-            <input
-              type="text"
-              value={stack}
-              onChange={(e) => setStack(e.target.value)}
-              placeholder="Tech stack (comma-separated)"
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-            <input
-              type="url"
-              value={githubUrl}
-              onChange={(e) => setGithubUrl(e.target.value)}
-              placeholder="GitHub repository URL (optional)"
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-            <input
-              type="url"
-              value={liveDemoUrl}
-              onChange={(e) => setLiveDemoUrl(e.target.value)}
-              placeholder="Live demo URL (optional)"
-              className="px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-          </div>
-
-          <textarea
-            required
-            rows={3}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe what the project builds..."
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-blue)] focus:outline-none"
-          />
-
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setAdding(false)}
-              className="px-4 py-2 rounded-lg text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-[var(--accent-blue)] text-white text-[13px] font-semibold cursor-pointer"
-            >
-              Save Project
-            </button>
-          </div>
-        </form>
-      )}
-
       {/* Projects Grid */}
       {filtered.length === 0 ? (
         <div className="p-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-center space-y-2">
@@ -242,10 +82,7 @@ export function ProjectsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filtered.map((project, idx) => {
-            const customCover = project.coverMediaKey
-              ? mediaMap[project.coverMediaKey]?.dataUrl
-              : undefined;
-            const imgSrc = customCover || project.coverImage;
+            const imgSrc = project.coverImage;
             const isLead = idx === 0 && filtered.length >= 2;
 
             return (
